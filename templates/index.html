@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+Employee Attrition Prediction
+</title>
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+Employee Attrition Prediction
+</h1>
+
+<form action="/predict" method="POST">
+
+<label>Age</label>
+
+<input
+type="number"
+name="Age"
+required>
+
+<label>Distance From Home</label>
+
+<input
+type="number"
+name="DistanceFromHome"
+required>
+
+<label>Monthly Income</label>
+
+<input
+type="number"
+name="MonthlyIncome"
+required>
+
+<label>Years At Company</label>
+
+<input
+type="number"
+name="YearsAtCompany"
+required>
+
+<label>Job Satisfaction (1-4)</label>
+
+<input
+type="number"
+name="JobSatisfaction"
+min="1"
+max="4"
+required>
+
+<label>Work Life Balance (1-4)</label>
+
+<input
+type="number"
+name="WorkLifeBalance"
+min="1"
+max="4"
+required>
+
+<label>OverTime</label>
+
+<select name="OverTime">
+
+<option value="Yes">
+Yes
+</option>
+
+<option value="No">
+No
+</option>
+
+</select>
+
+<button type="submit">
+
+Predict Attrition
+
+</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+
+{{ prediction }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
